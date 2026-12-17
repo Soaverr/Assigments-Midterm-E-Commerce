@@ -21,7 +21,7 @@ class DatabaseSeeder extends Seeder
                 'password' => 'password',
                 'role' => UserRole::Admin,
                 'phone' => '0123456789',
-            ]3
+            ]
         );
 
         User::updateOrCreate(

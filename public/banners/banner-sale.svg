@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420">
+  <!-- Orange gradient background -->
+  <defs>
+    <linearGradient id="saleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ef6c00;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#bf360c;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="420" fill="url(#saleGrad)"/>
+  
+  <!-- Decorative circles -->
+  <circle cx="120" cy="80" r="90" fill="rgba(255,255,255,0.12)" />
+  <circle cx="1080" cy="340" r="130" fill="rgba(255,255,255,0.1)" />
+  
+  <!-- Sale badge animations -->
+  <g>
+    <!-- Big sale tag -->
+    <circle cx="900" cy="120" r="70" fill="rgba(255,255,255,0.95)" opacity="0.9"/>
+    <text x="900" y="110" font-family="Arial, sans-serif" font-size="32" font-weight="bold" fill="#ef6c00" text-anchor="middle">
+      SAVE
+    </text>
+    <text x="900" y="145" font-family="Arial, sans-serif" font-size="40" font-weight="bold" fill="#bf360c" text-anchor="middle">
+      50%
+    </text>
+  </g>
+  
+  <!-- Discount items -->
+  <g transform="translate(920, 240)">
+    <g>
+      <!-- Milk carton -->
+      <rect x="0" y="0" width="30" height="50" fill="white" opacity="0.85"/>
+      <text x="15" y="30" font-family="Arial" font-size="20" text-anchor="middle">🥛</text>
+    </g>
+    <g transform="translate(50, 0)">
+      <!-- Snacks -->
+      <rect x="0" y="0" width="30" height="50" fill="#ffab91" opacity="0.8" rx="3"/>
+      <text x="15" y="30" font-family="Arial" font-size="20" text-anchor="middle">🍿</text>
+    </g>
+    <g transform="translate(100, 0)">
+      <!-- Beverage -->
+      <rect x="0" y="0" width="30" height="50" fill="#80deea" opacity="0.8" rx="3"/>
+      <text x="15" y="30" font-family="Arial" font-size="20" text-anchor="middle">🥤</text>
+    </g>
+  </g>
+  
+  <!-- Text -->
+  <text x="80" y="130" font-family="Arial, sans-serif" font-size="54" font-weight="bold" fill="white">
+    Weekend
+  </text>
+  <text x="80" y="200" font-family="Arial, sans-serif" font-size="54" font-weight="bold" fill="white">
+    Mega Sale
+  </text>
+  <text x="80" y="290" font-family="Arial, sans-serif" font-size="22" fill="rgba(255,255,255,0.95)">
+    Save big on dairy, snacks &amp; beverages. Limited time only!
+  </text>
+  
+  <!-- CTA Button -->
+  <g>
+    <rect x="80" y="320" width="280" height="60" rx="8" fill="white" opacity="0.95"/>
+    <text x="220" y="358" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#ef6c00" text-anchor="middle">
+      Grab Deal →
+    </text>
+  </g>
+</svg>

@@ -1,0 +1,38 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../public"
+		},
+		{
+			"path": "../resources"
+		},
+		{
+			"path": "../routes"
+		},
+		{
+			"path": "../storage"
+		},
+		{
+			"path": "../tests"
+		},
+		{
+			"path": "../vendor"
+		},
+		{
+			"path": "../.github"
+		},
+		{
+			"path": "../app"
+		},
+		{
+			"path": "../bootstrap"
+		},
+		{
+			"path": "../config"
+		}
+	],
+	"settings": {}
+}

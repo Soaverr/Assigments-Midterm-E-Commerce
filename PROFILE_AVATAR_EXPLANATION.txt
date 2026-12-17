@@ -1,0 +1,312 @@
+ការពន្យល់អំពី Profile Avatar និងកូដមួយបន្ទាត់
+================================================
+
+១. គោលបំណង
+-------------
+ឯកសារនេះពន្យល់អំពីរបៀបដែល customer upload រូប profile ហើយរូបនោះត្រូវបានរក្សាទុក និងបង្ហាញនៅក្នុង Profile និង account menu ខាងលើ website។
+
+២. ហេតុអ្វីបានជាគេប្រើកូដមួយបន្ទាត់?
+--------------------------------------
+ក្នុង project នេះ មាន Blade/HTML មួយចំនួនសរសេរជាកូដមួយបន្ទាត់ ដើម្បី៖
+
+- សរសេរឲ្យខ្លី និងមើលឃើញ structure ទាំងមូលបានលឿន។
+- សមស្របសម្រាប់ form តូចៗ ឬ element ដែលមានតែ label និង input មួយ។
+- កាត់បន្ថយចំនួនបន្ទាត់នៅក្នុងឯកសារ។
+- រក្សា style ដដែលជាមួយ code ដែលមានស្រាប់ក្នុង project។
+
+ឧទាហរណ៍៖
+<div class="mb-3"><label>Name</label><input type="text" name="name"></div>
+
+កូដខាងលើអាចសរសេរជាច្រើនបន្ទាត់បានដែរ។ ការសរសេរមួយបន្ទាត់មិនមានន័យថា browser ដំណើរការលឿនជាងទេ។ វាគ្រាន់តែជារបៀបរៀបចំកូដឲ្យខ្លីប៉ុណ្ណោះ។ ប្រសិនបើកូដវែង ឬមាន logic ច្រើន គួរសរសេរជាច្រើនបន្ទាត់ ដើម្បីងាយអាន និងងាយកែប្រែ។
+
+៣. កន្លែងដែល customer upload រូប
+-----------------------------------
+នៅក្នុង register page មាន input ដូចនេះ៖
+
+<input type="file" name="avatar" accept="image/jpeg,image/png,image/webp">
+
+- type="file" អនុញ្ញាតឲ្យជ្រើសរើស file ពី computer ឬ phone។
+- name="avatar" គឺជាឈ្មោះដែល server ប្រើដើម្បីទទួលរូប។
+- accept កំណត់ឲ្យជ្រើសបានតែ JPG, PNG និង WEBP។
+- form ត្រូវមាន enctype="multipart/form-data" ដើម្បីអាចផ្ញើ file ទៅ serverបាន។
+
+៤. ដំណើរការនៅ AuthController
+------------------------------
+នៅពេល customer ចុច Sign Up៖
+
+១) Laravel validate ទិន្នន័យ ដូចជា name, email, password និង avatar។
+
+២) ប្រសិនបើមានរូប Laravel ពិនិត្យថា៖
+   - ជារូបភាពពិតឬអត់។
+   - ជាប្រភេទ jpeg, png ឬ webp។
+   - ទំហំមិនលើស 2 MB។
+
+៣) កូដខាងក្រោមរក្សាទុករូប៖
+
+$validated['avatar'] = $request->file('avatar')->store('avatars', 'public');
+
+អត្ថន័យ៖
+- $request->file('avatar') ទាញយក file ដែល customer បាន upload។
+- store('avatars', 'public') ដាក់រូបក្នុង storage/app/public/avatars។
+- Laravel បង្កើតឈ្មោះ file ថ្មី ដើម្បីកុំឲ្យ file មានឈ្មោះដូចគ្នាប៉ះទង្គិចគ្នា។
+- path របស់រូប ដូចជា avatars/abc123.jpg ត្រូវបានរក្សាទុកក្នុង column avatar របស់ users table។
+
+៤) User::create(...) បង្កើត customer ហើយរក្សាទុក path រូបជាមួយព័ត៌មានផ្សេងទៀត។
+
+៥. ដំណើរការនៅ ProfileController
+---------------------------------
+នៅពេល customer ចូល Profile ហើយជ្រើសរូបថ្មី៖
+
+១) ProfileController ទទួល file ពី form។
+២) Validate ប្រភេទ និងទំហំរូប។
+៣) រក្សាទុករូបថ្មីទៅ storage/app/public/avatars។
+៤) Update column avatar របស់ user បច្ចុប្បន្ន។
+៥) Redirect ត្រឡប់ទៅ Profile ហើយបង្ហាញរូបថ្មី។
+
+បើ customer មិនជ្រើសរូបថ្មី កូដ unset($validated['avatar']) ធ្វើឲ្យរូបចាស់នៅដដែល មិនត្រូវបានលុប ឬប្តូរទេ។
+
+៦. របៀបបង្ហាញរូបនៅក្នុង Profile
+---------------------------------
+Profile view ប្រើកូដប្រហាក់ប្រហែលនេះ៖
+
+<img src="{{ asset('storage/'.$user->avatar) }}" alt="{{ $user->name }}">
+
+- $user->avatar យក path រូបពី database។
+- asset('storage/...') បង្កើត URL ដែល browser អាចបើកបាន។
+- public/storage គឺជា link ទៅ storage/app/public។
+- alt ជួយបង្ហាញអត្ថន័យរូប និងជួយ accessibility។
+
+បើ user មិនមាន avatar នោះ website បង្ហាញអក្សរដំបូងនៃឈ្មោះ ឬ icon មនុស្សជំនួស ដើម្បីកុំឲ្យកន្លែងរូបទទេ។
+
+៧. ដំណើរការទាំងមូលដោយសង្ខេប
+------------------------------
+Customer ជ្រើសរូប
+        ↓
+Form ផ្ញើរូបដោយ multipart/form-data
+        ↓
+Controller validate រូប
+        ↓
+រក្សាទុករូបក្នុង storage/app/public/avatars
+        ↓
+រក្សាទុក path ក្នុង users.avatar
+        ↓
+Profile/Navbar យក path ពី database
+        ↓
+Browser បង្ហាញរូប customer
+
+៨. ចំណុចសំខាន់
+----------------
+- រូបមិនគួររក្សាទុកជា binary ដោយផ្ទាល់ក្នុង databaseទេ។ រក្សាទុកជា file ហើយ database រក្សាទុកតែ path គឺសមស្របជាង។
+- ត្រូវមាន public/storage link ដើម្បីឲ្យ browser អាចបើករូបក្នុង storage បាន។
+- កំណត់ប្រភេទ file និងទំហំ ដើម្បីសុវត្ថិភាព និងកុំឲ្យ user upload file ធំពេក។
+- កូដមួយបន្ទាត់គ្រាន់តែជារបៀបសរសេរ។ វាមិនប្តូរមុខងាររបស់កម្មវិធីទេ។
+
+ឯកសារសំខាន់ៗដែលពាក់ព័ន្ធ៖
+- app/Http/Controllers/Auth/AuthController.php
+- app/Http/Controllers/Frontend/ProfileController.php
+- resources/views/auth/register.blade.php
+- resources/views/frontend/profile/edit.blade.php
+- resources/views/layouts/frontend.blade.php
+- app/Models/User.php
+
+
+ផ្នែកទី ២៖ សេចក្តីពន្យល់ទូទាំង Laravel Project
+================================================
+
+៩. Project នេះជាអ្វី?
+----------------------
+នេះជាប្រព័ន្ធ online grocery/e-commerce ឈ្មោះ SOA FOOD។ Customer អាចមើលទំនិញ ស្វែងរកទំនិញ ដាក់ទំនិញចូល cart បញ្ជាទិញ បង់ប្រាក់ និងតាមដាន order។ Admin អាចគ្រប់គ្រង product, category, banner, customer, rider, order និង payment។
+
+១០. បច្ចេកវិទ្យាដែលប្រើ
+-------------------------
+- Laravel 12៖ framework សម្រាប់ backend និង routing។
+- PHP 8.2 ឡើងទៅ៖ ភាសាដែល Laravel ប្រើ។
+- MySQL៖ database សម្រាប់ users, products, orders និង tables ផ្សេងៗ។
+- Blade៖ template engine របស់ Laravel សម្រាប់បង្កើត HTML។
+- Bootstrap 5៖ layout និង UI component។
+- Vite៖ build CSS និង JavaScript។
+- jQuery/AJAX៖ interaction និង request ដោយមិន reload page ខ្លះៗ។
+- SweetAlert2, DataTables និង Chart.js៖ alert, table និង chart នៅផ្នែក admin។
+
+១១. Folder និង file សំខាន់ៗ
+------------------------------
+
+app/
+--- Enums/
+        កំណត់តម្លៃថេរ ដូចជា UserRole, OrderStatus, PaymentMethod និង PaymentStatus។ វាជួយឲ្យ status មានតម្លៃត្រឹមត្រូវ និងអានងាយ។
+
+--- Http/Controllers/
+        ទទួល request ពី browser, validate ទិន្នន័យ, ហៅ model/service និងបញ្ជូន response ឬ view ត្រឡប់ទៅ user។
+        - Admin/៖ logic សម្រាប់ admin dashboard និងការគ្រប់គ្រងទិន្នន័យ។
+        - Frontend/៖ logic សម្រាប់ customer ដូចជា home, product, cart, checkout, order និង profile។
+        - Rider/៖ logic សម្រាប់ rider dashboard, availability និង delivery order។
+        - Auth/៖ login, register, OTP, logout និង password reset។
+
+--- Models/
+        តំណាងឲ្យ table ក្នុង database និងកំណត់ fillable field, cast និង relationship។
+        - User.php៖ អ្នកប្រើប្រាស់ customer, admin និង rider។
+        - Product.php និង ProductImage.php៖ product និងរូបរបស់ product។
+        - Category.php៖ ប្រភេទទំនិញ។
+        - Cart.php និង CartItem.php៖ cart និងទំនិញក្នុង cart។
+        - Order.php និង OrderItem.php៖ order និង item ក្នុង order។
+        - Payment.php៖ ព័ត៌មានការបង់ប្រាក់។
+        - Review.php និង Wishlist.php៖ review និងបញ្ជីទំនិញដែលចូលចិត្ត។
+        - Banner.php៖ banner នៅ homepage។
+
+--- Services/
+        ដាក់ business logic ដែលវែង ឬត្រូវប្រើច្រើនកន្លែង ដើម្បីកុំឲ្យ controller ធំពេក។
+        - CartService.php៖ បន្ថែម កែចំនួន និងលុបទំនិញពី cart។
+        - OrderService.php៖ បង្កើត និងគ្រប់គ្រង order។
+        - PaymentService.php និង KhqrService.php៖ ដំណើរការការបង់ប្រាក់ និង KHQR។
+        - TelegramService.php៖ ផ្ញើសារ order ទៅ Telegram។
+        - DashboardService.php៖ រៀបចំទិន្នន័យសម្រាប់ admin dashboard។
+
+--- Repositories/
+        ដាក់ query ទៅ database ដើម្បីបំបែក database logic ចេញពី controller។ ProductRepository និង CategoryRepository ជាឧទាហរណ៍។
+
+--- Policies/
+        ពិនិត្យសិទ្ធិថា user ម្នាក់អាចមើល កែ ឬលុបទិន្នន័យណាមួយបានឬអត់។
+
+--- Mail/
+        កំណត់ email ដែលប្រព័ន្ធផ្ញើ ដូចជា AuthOtpMail និង CheckoutOtpMail។
+
+bootstrap/
+        ចាប់ផ្តើម Laravel application និង load service providers។ cache/ ជា file cache ដែល Laravel បង្កើតដោយស្វ័យប្រវត្តិ។
+
+config/
+        កំណត់ configuration ដូចជា database, mail, session, queue, filesystems និង services។ តម្លៃសម្ងាត់គួរដាក់ក្នុង .env មិនគួរដាក់ផ្ទាល់ក្នុង code ទេ។
+
+database/
+        - migrations/៖ បង្កើត ឬកែ table database។
+        - factories/៖ បង្កើតទិន្នន័យសាកល្បង។
+        - seeders/៖ បញ្ចូលទិន្នន័យដំបូង ដូចជា admin, customer និង products។
+
+public/
+        ជា web root ដែល browser អាចចូលបាន។ index.php ជាចំណុចចាប់ផ្តើម Laravel។ css/, js/, images/ និង build/ ផ្ទុក asset សម្រាប់ website។ public/storage ជា link ទៅ storage/app/public សម្រាប់បង្ហាញរូប upload។
+
+resources/
+        - views/៖ Blade pages របស់ customer, admin, rider និង auth។
+        - css/៖ source CSS។
+        - js/៖ source JavaScript។
+
+routes/
+        - web.php៖ route សម្រាប់ browser pages និង form actions។
+        - api.php៖ route សម្រាប់ API ប្រសិនបើមានការហៅពី mobile app ឬ external client។
+        - console.php៖ custom Artisan command។
+
+storage/
+        រក្សាទុក logs, cache, sessions និង uploaded files។ មិនគួរដាក់ file សម្ងាត់ឲ្យ browser ចូលដោយផ្ទាល់ទេ។
+
+tests/
+        ផ្ទុក Feature test និង Unit test សម្រាប់ពិនិត្យថា code ដំណើរការត្រឹមត្រូវ។
+
+vendor/
+        Library ដែល Composer ដំឡើង។ មិនគួរកែដោយដៃ និងមិនគួរបញ្ចូល logic របស់ project ទៅទីនេះទេ។
+
+១២. របៀបដំណើរការ request
+---------------------------
+១) Browser ផ្ញើ request ទៅ URL ក្នុង routes/web.php។
+២) Middleware ពិនិត្យ login, role និងសិទ្ធិ។
+៣) Route ហៅ method ក្នុង Controller។
+៤) Controller validate request ហើយហៅ Model ឬ Service។
+៥) Model ប្រើ Eloquent ដើម្បីអាន ឬកែ database។
+៦) Controller ត្រឡប់ Blade view, redirect ឬ JSON response។
+៧) Blade បង្ហាញទិន្នន័យជាទំព័រ HTML ទៅ browser។
+
+ឧទាហរណ៍ flow បញ្ជាទិញ៖
+Customer → routes/web.php → CheckoutController → OrderService → Order/Payment model → checkout/payment view
+
+១៣. Middleware និងសិទ្ធិ
+-------------------------
+- auth៖ អនុញ្ញាតតែ user ដែល login រួច។
+- guest៖ អនុញ្ញាតសម្រាប់ user ដែលមិនទាន់ login ដូចជា login និង register។
+- admin៖ ការពារ route ផ្នែក admin។
+- rider៖ ការពារ route ផ្នែក rider។
+- not.blocked៖ មិនអនុញ្ញាតឲ្យ account ដែលត្រូវបាន block ប្រើប្រព័ន្ធ។
+
+១៤. របៀប setup និង build project
+-----------------------------------
+ត្រូវដំឡើង PHP 8.2+, Composer, Node.js/npm និង MySQL ជាមុនសិន។ នៅក្នុង project folder រត់ command ខាងក្រោម៖
+
+composer install
+copy .env.example .env
+php artisan key:generate
+
+កែ .env ឲ្យត្រូវនឹង database និង mail របស់អ្នក រួចរត់៖
+
+php artisan migrate --seed
+php artisan storage:link
+npm install
+npm run build
+
+`npm run build` ប្រើ Vite បង្កើត asset production ទៅ public/build។ ការបញ្ជា `composer run setup` ក៏អាចប្រើសម្រាប់ setup ស្វ័យប្រវត្តិរបស់ project នេះបានដែរ។
+
+១៥. របៀប run ពេល development
+-------------------------------
+បើចង់ run server Laravel មួយឯង៖
+
+php artisan serve
+
+បើចង់ឲ្យ Vite update CSS/JS ភ្លាមៗ ពេលកែ code៖
+
+npm run dev
+
+ឬប្រើ command ដែល project បានកំណត់ ដើម្បី run Laravel server, queue, logs និង Vite ជាមួយគ្នា៖
+
+composer run dev
+
+បើប្រើ XAMPP អាចបើក Apache និង MySQL ហើយចូល website តាម URL ដែល Laravel server ឬ virtual host បានកំណត់។
+
+១៦. Database និង migration
+----------------------------
+Migration គឺជា code សម្រាប់បង្កើត structure database។ ពេលបន្ថែម column ឬ table ថ្មី គួរបង្កើត migration ថ្មី មិនគួរកែ migration ចាស់ដែលបាន run រួចនៅ production ទេ។
+
+Command ដែលប្រើញឹកញាប់៖
+
+php artisan migrate
+php artisan migrate:status
+php artisan migrate:fresh --seed
+
+`migrate:fresh --seed` លុប table ទាំងអស់ ហើយបង្កើតថ្មី ដូច្នេះប្រើសម្រាប់ development ប៉ុណ្ណោះ ព្រោះវាអាចលុបទិន្នន័យ។
+
+១៧. Test និងពិនិត្យ code
+--------------------------
+រត់ test ទាំងអស់៖
+
+php artisan test
+
+ពិនិត្យ syntax PHP មួយ file៖
+
+php -l app/Http/Controllers/Auth/AuthController.php
+
+Compile Blade views៖
+
+php artisan view:cache
+
+បន្ទាប់ពីកែ config ឬ route អាច clear cache៖
+
+php artisan optimize:clear
+
+១៨. មូលហេតុដែលកូដខ្លះសរសេរមួយបន្ទាត់
+----------------------------------------
+កូដមួយបន្ទាត់នៅក្នុង Blade ឬ HTML គឺជារបៀប formatting មិនមែនជាច្បាប់របស់ Laravel ទេ។ វាអាចធ្វើឲ្យ file ខ្លី ប៉ុន្តែកូដវែងគួរសរសេរច្រើនបន្ទាត់ ដើម្បី៖
+
+- ងាយអាន និងស្វែងរក error។
+- ងាយ review និងកែប្រែ។
+- ងាយ merge ជាមួយការងាររបស់អ្នកដទៃ។
+- មិនធ្វើឲ្យ code logic និង HTML ច្របូកច្របល់។
+
+មួយបន្ទាត់ និងច្រើនបន្ទាត់មានមុខងារដូចគ្នា ប្រសិនបើមាន tag និង syntax ដូចគ្នា។ ការរៀបចំឲ្យអានងាយសំខាន់ជាងការកាត់ចំនួនបន្ទាត់។
+
+១៩. សុវត្ថិភាព និងការថែទាំ
+----------------------------
+- កុំដាក់ password, API key ឬ token ក្នុង source code។
+- ប្រើ validation សម្រាប់ input និង uploaded file។
+- ប្រើ authorization/policy មុនឲ្យ user កែ ឬលុបទិន្នន័យ។
+- កុំកែ file ក្នុង vendor/ ដោយដៃ។
+- Backup database មុន migrate ដែលមានហានិភ័យ។
+- Production គួរប្រើ `APP_DEBUG=false`។
+- កុំប្រើ `migrate:fresh` នៅលើ database ដែលមានទិន្នន័យពិត។
+
+សេចក្តីសង្ខេប៖
+Frontend បង្ហាញ interface → Route ទទួល request → Middleware ពិនិត្យសិទ្ធិ → Controller គ្រប់គ្រង flow → Service ដោះស្រាយ business logic → Model ទាក់ទង database → View បង្ហាញលទ្ធផល។

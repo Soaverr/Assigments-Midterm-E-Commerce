@@ -1,0 +1,385 @@
+SMART GROCERY E-COMMERCE SYSTEM
+ពន្យល់អំពី File និង Folder របស់ Project
+============================================================
+
+១. គម្រោងនេះធ្វើអ្វី?
+------------------------------------------------------------
+នេះជា Web application លក់ទំនិញគ្រឿងទេស/អាហារ តាមអនឡាញ ដែលបង្កើតដោយ Laravel 12 និង PHP 8.2+។
+អ្នកប្រើអាចមើលទំនិញ ដាក់ក្នុង Cart បញ្ជាទិញ បង់ប្រាក់ COD ឬ KHQR និងតាមដាន Order។
+Admin អាចគ្រប់គ្រង Product, Category, Banner, Order, Payment, Customer និង Rider។
+Rider អាចទទួល Order និងប្តូរស្ថានភាពដឹកជញ្ជូន។
+
+បច្ចេកវិទ្យាសំខាន់ៗ៖ Laravel, Blade, MySQL, Bootstrap/Tailwind, Vite, JavaScript,
+AdminLTE, Google Maps, Telegram និង KHQR។
+
+២. File នៅ Root របស់ Project
+------------------------------------------------------------
+artisan
+  Command line entry point របស់ Laravel។ ប្រើសម្រាប់ command ដូចជា
+  php artisan migrate, php artisan serve, php artisan route:list និង php artisan test។
+
+composer.json
+  កំណត់ package PHP, version PHP/Laravel, autoload និង script របស់ Composer។
+composer.lock
+  ចាក់សោ version package PHP ដែលបាន install ដើម្បីឲ្យ environment ដូចគ្នា។
+package.json
+  កំណត់ package JavaScript និង command npm run dev / npm run build។
+vite.config.js
+  កំណត់ Vite ឲ្យ compile resources/css/app.css និង resources/js/app.js។
+
+.env
+  Configuration សម្ងាត់របស់ម៉ាស៊ីននេះ ដូចជា database, mail, API key និង app URL។
+  មិនគួរ commit file នេះទៅ Git។
+.env.example
+  គំរូឈ្មោះ configuration ដែលអ្នកថ្មីត្រូវ copy ទៅជា .env។
+.editorconfig
+  កំណត់របៀប indentation និង line ending របស់ editor។
+.gitattributes / .gitignore
+  កំណត់ Git attributes និង file/folder ដែលមិនត្រូវ commit។
+.styleci.yml
+  Configuration សម្រាប់ពិនិត្យ style code។
+phpunit.xml
+  Configuration សម្រាប់ PHPUnit និង Laravel automated tests។
+README.md
+  សេចក្តីណែនាំខ្លី អំពី project, features និងការដំឡើង។
+INSTALLATION.md
+  សេចក្តីណែនាំដំឡើងលម្អិតសម្រាប់ XAMPP, database, Telegram, Maps និង KHQR។
+CHANGELOG.md
+  កំណត់ត្រាការផ្លាស់ប្តូរ version/feature របស់ project។
+
+៣. app/ - កូដអាជីវកម្មសំខាន់
+------------------------------------------------------------
+app/Enums/
+  OrderStatus.php
+    បញ្ជីស្ថានភាព Order ដូចជា pending, confirmed, preparing, delivering និង delivered។
+  PaymentMethod.php
+    បញ្ជីវិធីបង់ប្រាក់ ដូចជា COD, ABA KHQR និង ACLEDA KHQR។
+  PaymentStatus.php
+    បញ្ជីស្ថានភាព Payment ដូចជា pending, verified និង rejected។
+  UserRole.php
+    បញ្ជីតួនាទី user ដូចជា customer, admin និង rider។
+
+app/Http/Controllers/
+  Controller.php
+    Base controller សម្រាប់ controller ផ្សេងៗទាំងអស់។
+  Auth/AuthController.php
+    Login, Register, Logout, OTP verification និង Reset password។
+  Frontend/HomeController.php
+    បង្ហាញ Homepage, Banner, Category និង Product សំខាន់ៗ។
+  Frontend/ShopProductController.php
+    បង្ហាញបញ្ជី Product, search, filter និង Product detail។
+  Frontend/CartController.php
+    បន្ថែម កែចំនួន និងលុប Product ក្នុង Cart។
+  Frontend/CheckoutController.php
+    បង្ហាញ Checkout, បង្កើត Order, Payment QR និងពិនិត្យស្ថានភាព Payment។
+  Frontend/CheckoutAuthController.php
+    Login/OTP សម្រាប់អ្នកដែលចូល Checkout ដោយមិនទាន់ Login។
+  Frontend/OrderController.php
+    Order history, Order detail, tracking, upload និង confirm Payment។
+  Frontend/ProfileController.php
+    កែព័ត៌មាន Profile និង Password របស់ Customer។
+  Frontend/WishlistController.php
+    បង្ហាញ និង toggle Product ក្នុង Wishlist។
+  Admin/DashboardController.php
+    បង្ហាញស្ថិតិ និងរបាយការណ៍ក្នុង Admin dashboard។
+  Admin/ProductController.php
+    CRUD Product និង Product images សម្រាប់ Admin។
+  Admin/CategoryController.php
+    CRUD Category។
+  Admin/BannerController.php
+    CRUD Banner និង background color។
+  Admin/OrderController.php
+    មើល Order, កែ Order status និងបង្កើត Invoice។
+  Admin/PaymentController.php
+    មើល Payment និង verify payment screenshot។
+  Admin/CustomerController.php
+    មើល Customer, block/unblock និងលុប Customer។
+  Admin/RiderController.php
+    បង្កើត កែ លុប Rider និង reset password។
+  Rider/DashboardController.php
+    Dashboard របស់ Rider, ទទួល Order, ចាប់ផ្តើមដឹក និង mark delivered។
+  demo_flutter/
+    ផ្នែក Flutter demo ដែលដាក់ក្នុង app/Http/demo_flutter។ វាជា mobile demo ដាច់ដោយឡែក
+    មិនមែនជាផ្នែក Laravel backend សំខាន់ទេ។
+
+app/Http/Middleware/
+  AdminMiddleware.php
+    អនុញ្ញាតតែ User ដែលមាន role admin ចូល /admin។
+  RiderMiddleware.php
+    អនុញ្ញាតតែ User ដែលមាន role rider ចូល /rider។
+  EnsureNotBlocked.php
+    រារាំង Customer ដែលត្រូវបាន Admin block មិនឲ្យប្រើ storefront។
+
+app/Mail/
+  AuthOtpMail.php
+    Mail class សម្រាប់ផ្ញើ OTP ពេល Login/Register។
+  CheckoutOtpMail.php
+    Mail class សម្រាប់ OTP ពេល Checkout។
+
+app/Models/
+  Model គឺ class ដែលភ្ជាប់ទៅ table ក្នុង database និងប្រើ Eloquent ORM។
+  User.php - គណនី, role, profile និង blocked/online status។
+  Category.php - ប្រភេទទំនិញ។
+  Product.php - ទំនិញ តម្លៃ stock និងព័ត៌មានផលិតផល។
+  ProductImage.php - រូបភាពបន្ថែមរបស់ Product។
+  Cart.php / CartItem.php - Cart របស់ User និង item ក្នុង Cart។
+  Order.php / OrderItem.php - Order និង Product/quantity ក្នុង Order។
+  Payment.php - ព័ត៌មាន Payment និង screenshot។
+  Wishlist.php - Product ដែល User ចូលចិត្ត។
+  Review.php - Review/rating របស់ Customer។
+  Banner.php - Banner នៅ Homepage។
+  AppNotification.php - Notification ក្នុងប្រព័ន្ធ។
+
+app/Policies/
+  OrderPolicy.php
+    ពិនិត្យថា User មានសិទ្ធិមើល/កែ Order នោះឬអត់។
+  ProductPolicy.php
+    ពិនិត្យសិទ្ធិលើ Product។
+
+app/Repositories/
+  Repository ជាស្រទាប់សម្រាប់ query database ដើម្បីកុំឲ្យ Controller មាន query ច្រើនពេក។
+  ProductRepository.php / CategoryRepository.php / OrderRepository.php
+    Query និងការទាញយក Product, Category និង Order។
+  Contracts/*RepositoryInterface.php
+    Interface កំណត់ method ដែល Repository ត្រូវអនុវត្ត។
+
+app/Services/
+  CartService.php
+    គណនា និងគ្រប់គ្រង Cart។
+  OrderService.php
+    Logic បង្កើត Order, គណនាតម្លៃ និងប្តូរ Order status។
+  PaymentService.php
+    Logic Payment និងការផ្ទុក/ពិនិត្យ Payment។
+  KhqrService.php
+    បង្កើត KHQR សម្រាប់ ABA/ACLEDA តាមចំនួនប្រាក់របស់ Order។
+  Khqr/KhqrEncoder.php
+    Encode ព័ត៌មាន Merchant និង amount ទៅជា KHQR payload/QR។
+  TelegramService.php
+    ផ្ញើព័ត៌មាន Order ទៅ Telegram bot។
+  DashboardService.php
+    គណនាស្ថិតិ និងទិន្នន័យ Chart សម្រាប់ Admin dashboard។
+
+app/View/Composers/CartComposer.php
+  ផ្ញើចំនួន Cart ទៅ Layout/View ជាស្វ័យប្រវត្តិ ដើម្បីបង្ហាញ Cart badge។
+app/Providers/AppServiceProvider.php
+  កន្លែង register service binding, view composer និង application configuration។
+
+៤. bootstrap/ និង config/
+------------------------------------------------------------
+bootstrap/app.php
+  បង្កើត និង configure Laravel application, middleware និង exception handling។
+bootstrap/providers.php
+  បញ្ជី Service Provider របស់ application។
+bootstrap/cache/
+  Cache ដែល Laravel បង្កើតដោយស្វ័យប្រវត្តិ។ មិនគួរកែដោយដៃ។
+
+config/app.php
+  App name, timezone, locale និង service providers។
+config/auth.php
+  Authentication guards, users provider និង password reset។
+config/database.php
+  Connection MySQL/SQLite និង database settings។
+config/filesystems.php
+  Disk local/public និងការរក្សាទុក file/image។
+config/grocery.php
+  Settings ផ្ទាល់ខ្លួនរបស់ grocery ដូចជា shipping fee និង free-shipping minimum។
+config/services.php
+  API/integration settings ដូចជា Telegram, Google Maps និងសេវាផ្សេងៗ។
+config/cache.php / queue.php / logging.php / mail.php / session.php
+  កំណត់ Cache, Queue, Log, Email និង Session របស់ Laravel។
+
+៥. database/
+------------------------------------------------------------
+database/migrations/
+  File ទាំងនេះបង្កើត និងកែ table database តាមលំដាប់ពេលវេលា។
+  0001...users_table.php - table users ដើមរបស់ Laravel។
+  0001...cache_table.php - table សម្រាប់ cache។
+  0001...jobs_table.php - table សម្រាប់ queue jobs។
+  2026...add_fields_to_users_table.php - បន្ថែម profile/role fields ទៅ users។
+  2026...create_categories_table.php - table categories។
+  2026...create_products_table.php - table products។
+  2026...create_product_images_table.php - table product_images។
+  2026...create_carts_table.php - table carts និង cart_items។
+  2026...create_orders_table.php - table orders និង order_items។
+  2026...create_wishlists_reviews_payments_banners_notifications.php
+    បង្កើត table wishlist, review, payment, banner និង notification។
+  2026...add_background_color_to_banners.php - បន្ថែមពណ៌ Banner។
+  2026...add_rider_id_to_orders_table.php - ភ្ជាប់ Rider ទៅ Order។
+  2026...add_is_online_to_users_table.php - រក្សាទុក online/offline status របស់ Rider។
+  2026...create_students_table.php - table សាកល្បង/រៀន ដែលមិនមែនជា core grocery flow។
+
+database/seeders/
+  DatabaseSeeder.php - ចាប់ផ្តើមបញ្ចូល demo users/products/data។
+  BannerSeeder.php - បញ្ចូល Banner គំរូ។
+database/factories/UserFactory.php
+  បង្កើត User ក្លែងក្លាយសម្រាប់ test/seeding។
+database/database.sqlite
+  SQLite database file ប្រសិនបើជ្រើស SQLite; production ជាទូទៅប្រើ MySQL។
+
+៦. routes/
+------------------------------------------------------------
+routes/web.php
+  Route ទាំងអស់របស់ Web app។ វាភ្ជាប់ URL ទៅ Controller និង middleware។
+  ផ្នែក public: homepage, products, cart និង tracking។
+  ផ្នែក auth: login, register, profile, wishlist, checkout និង order history។
+  ផ្នែក admin: /admin products, categories, banners, orders, payments, customers, riders។
+  ផ្នែក rider: /rider dashboard និងការប្តូរ delivery status។
+routes/api.php
+  ទទេនៅពេលនេះ; មិនទាន់មាន REST API route។
+routes/console.php
+  កន្លែងកំណត់ custom Artisan console commands។
+
+៧. resources/views/ - ផ្ទាំង HTML Blade
+------------------------------------------------------------
+layouts/frontend.blade.php
+  Layout មេរបស់ Customer storefront។
+layouts/admin.blade.php
+  Layout មេរបស់ AdminLTE dashboard។
+
+frontend/
+  home.blade.php - Homepage។
+  products/index.blade.php - Product listing/search។
+  products/show.blade.php - Product detail។
+  cart/index.blade.php - Cart។
+  checkout/index.blade.php - Checkout form។
+  checkout/login.blade.php / verify.blade.php - Checkout authentication/OTP។
+  checkout/payment.blade.php - Payment QR និង upload proof។
+  orders/history.blade.php / show.blade.php / track.blade.php - Order history/detail/tracking។
+  profile/edit.blade.php / password.blade.php - Profile និង password។
+  wishlist/index.blade.php - Wishlist។
+  partials/hero-slider.blade.php - Banner slider។
+  partials/product-card.blade.php / product-grid.blade.php - UI បង្ហាញ Product។
+
+admin/
+  dashboard.blade.php - Dashboard/stats/charts។
+  products/* - Product list/create/edit និង form រួម។
+  categories/* - Category list/create/edit និង form រួម។
+  banners/* - Banner list/create/edit និង form រួម។
+  orders/index.blade.php / show.blade.php / invoice.blade.php - Order management និង invoice។
+  payments/index.blade.php - Payment verification។
+  customers/index.blade.php - Customer management។
+  riders/index.blade.php / edit.blade.php - Rider management។
+
+auth/
+  login.blade.php, register.blade.php, verify.blade.php,
+  forgot-password.blade.php, reset-password.blade.php - ទំព័រ authentication។
+emails/
+  auth-otp.blade.php / checkout-otp.blade.php - Template email OTP។
+rider/dashboard.blade.php
+  Dashboard និង Order list សម្រាប់ Rider។
+student.blade.php / welcome.blade.php
+  View សាកល្បង ឬ default view របស់ Laravel; មិនមែន core grocery UI ទេ។
+
+៨. resources និង public assets
+------------------------------------------------------------
+resources/css/app.css
+  Source CSS/Tailwind styling របស់ application។
+resources/js/app.js
+  Entry point JavaScript ដែល Vite compile។
+resources/js/bootstrap.js
+  Setup Axios និង JavaScript bootstrap។
+public/index.php
+  Entry point របស់ HTTP request; request ទាំងអស់ចូល Laravel តាម file នេះ។
+public/.htaccess
+  Apache rewrite ឲ្យ URL ចូល public/index.php។
+public/css/grocery.css / admin-theme.css
+  CSS ដែលប្រើសម្រាប់ storefront និង admin theme។
+public/js/grocery.js / theme.js
+  JavaScript interaction, cart UI និង theme behavior។
+public/images/
+  Placeholder, QR image និងរូបភាពផ្សេងៗដែលប្រើក្នុង UI។
+public/banners/
+  Banner static។
+public/storage/
+  Link/ច្បាប់ចម្លង public files ពី storage/app/public ដូចជា product, avatar និង payment image។
+public/robots.txt / favicon.ico
+  Search engine rules និង browser icon។
+
+៩. storage/
+------------------------------------------------------------
+storage/app/public/
+  រក្សាទុក file ដែល user upload ដូចជា Product image, Avatar, Banner និង Payment screenshot។
+storage/framework/
+  Cache, session និង compiled Blade ដែល Laravel បង្កើតស្វ័យប្រវត្តិ។
+storage/logs/
+  Laravel application log សម្រាប់ debug។
+កុំកែ file ក្នុង storage/framework ដោយដៃ។ ប្រើ php artisan storage:link ដើម្បីភ្ជាប់
+storage/app/public ទៅ public/storage។
+
+១០. tests/ និង .github/
+------------------------------------------------------------
+tests/TestCase.php
+  Base class សម្រាប់ Laravel tests។
+tests/Feature/ExampleTest.php
+  Test HTTP/application behavior។
+tests/Unit/ExampleTest.php
+  Test logic តូចៗដាច់ដោយឡែក។
+.github/workflows/tests.yml
+  CI workflow រត់ test នៅពេល push/pull request។
+.github/workflows/issues.yml / pull-requests.yml / update-changelog.yml
+  Automation សម្រាប់ issue, pull request និង changelog។
+
+១១. Flutter demo: app/Http/demo_flutter/
+------------------------------------------------------------
+pubspec.yaml / pubspec.lock
+  Package និង version dependency របស់ Flutter app។
+lib/main.dart
+  Entry point របស់ Flutter application។
+test/widget_test.dart
+  Flutter widget test។
+android/, ios/, windows/
+  Platform-specific project files សម្រាប់ Android, iOS និង Windows។
+build/, .dart_tool/, .idea/
+  Generated/cache/IDE files; មិនគួរកែដើម្បីកែ Laravel website។
+new.dart / new2.dart
+  Dart file សាកល្បងក្នុង demo។
+
+១២. Flow ដំណើរការរបស់ Website
+------------------------------------------------------------
+1. Browser ផ្ញើ request ទៅ public/index.php។
+2. Laravel bootstrap app និងអាន route ពី routes/web.php។
+3. Middleware ពិនិត្យ login, admin/rider role និង blocked user។
+4. Controller ទទួល request ហើយហៅ Repository/Service តាម logic។
+5. Model/Eloquent អាន ឬរក្សាទុកទិន្នន័យក្នុង database។
+6. Controller បញ្ជូន data ទៅ Blade view ក្នុង resources/views។
+7. Vite compile CSS/JavaScript ពី resources ទៅ public/build។
+8. Image/upload ត្រូវរក្សាទុកក្នុង storage/app/public និងបង្ហាញតាម public/storage។
+
+Flow Order/Payment៖
+Customer -> Product -> Cart -> Checkout -> Order -> KHQR/COD Payment
+-> Customer upload proof (បើ KHQR) -> Admin verify -> Rider delivery -> Delivered
+
+១៣. Command សំខាន់ៗសម្រាប់ដំណើរការ
+------------------------------------------------------------
+composer install
+  ដំឡើង PHP dependencies។
+copy .env.example .env
+  បង្កើត environment file។
+php artisan key:generate
+  បង្កើត application encryption key។
+php artisan migrate --seed
+  បង្កើត table និងបញ្ចូល demo data។
+php artisan storage:link
+  បង្កើត public storage link សម្រាប់ images។
+npm install
+  ដំឡើង JavaScript dependencies។
+npm run dev
+  រត់ Vite ក្នុង development mode។
+npm run build
+  Build CSS/JavaScript សម្រាប់ production។
+php artisan serve
+  រត់ Laravel development server។
+php artisan test
+  រត់ automated tests។
+
+១៤. ចំណាំអំពី file ដែលមិនគួរកែដោយដៃ
+------------------------------------------------------------
+vendor/       PHP packages ដែល Composer គ្រប់គ្រង។
+node_modules/ JavaScript packages ដែល npm គ្រប់គ្រង។
+public/build/ Vite compiled output។
+bootstrap/cache/ Laravel cached configuration/provider files។
+storage/framework/ Laravel runtime cache/session/compiled files។
+Flutter build/ និង .dart_tool/ generated files របស់ Flutter។
+បើ file ខាងលើខូច ជាទូទៅត្រូវ run command install/build/cache clear មិនមែនកែដោយដៃទេ។
+
+END OF DOCUMENT

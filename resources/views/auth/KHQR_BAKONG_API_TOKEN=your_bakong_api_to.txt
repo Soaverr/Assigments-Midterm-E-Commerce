@@ -1,0 +1,2 @@
+KHQR_BAKONG_API_TOKEN=your_bakong_api_token
+KHQR_BAKONG_API_URL=https://api-bakong.nbc.gov.kh/v1
